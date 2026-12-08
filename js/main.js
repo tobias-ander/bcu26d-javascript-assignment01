@@ -1,30 +1,75 @@
-const initApp = () => {};
-
-const coursesAvailable = courses;
-
-const displayCourses = () => {
-  const courseList = document
-    .querySelector("section")
-    .appendChild(document.createElement("ul"));
-
-  for (let item of coursesAvailable) {
-    const courseCard = courseList.appendChild(document.createElement("li"));
-    const isBookable = item.courseIsBookable ? "Ja" : "Nej";
-
-    courseCard.innerHTML = `
-    <article>
-      <img src="${item.courseImgUrl}" alt="Banner for ${item.courseTitle} ${item.courseCode}" />
-      <h3>${item.courseTitle} (${item.courseCode})</h3>
-      <p>${item.courseDescription}</p>
-      <dl>
-        <dt>Start</dt><dd>${item.courseStartDate}</dd>
-        <dt>Varaktighet</dt><dd>${item.courseDurationDays} Dagar</dd>
-        <dt>Kursformat</dt><dd>${item.courseFormat}</dd>
-        <dt>Bokningsbar</dt><dd>${isBookable}</dd>
-      </dl>
-    </article>`;
-  }
+const initApp = () => {
+  const coursesAvailable = courses;
+  displayCourses(coursesAvailable);
 };
 
-displayCourses();
+const createCourseCard = (course) => {
+  const courseCard = document.createElement("li");
+  const courseArticle = document.createElement("article");
+
+  const courseImage = document.createElement("img");
+  courseImage.src = course.courseImgUrl;
+  courseImage.alt = `Banner för ${course.courseTitle} (${course.courseCode})`;
+
+  const courseTitle = document.createElement("h3");
+  courseTitle.textContent = `${course.courseTitle} (${course.courseCode})`;
+
+  const courseDescription = document.createElement("p");
+  courseDescription.textContent = course.courseDescription;
+
+  const courseDetailList = document.createElement("dl");
+
+  const courseDetails = [
+    ["Kurs start", course.courseStartDate],
+    ["Varaktighet", `${course.courseDurationDays} dagar`],
+    ["Kursformat", course.courseFormat],
+    ["Kurs start", course.courseIsBookable ? "Ja" : "Nej"],
+  ];
+
+  for (const [courseDetailLabel, courseDetailValue] of courseDetails) {
+    const courseDetailsTerm = document.createElement("dt");
+    courseDetailsTerm.textContent = courseDetailLabel;
+
+    const courseDetailsDefinition = document.createElement("dd");
+    courseDetailsDefinition.textContent = courseDetailValue;
+
+    courseDetailList.append(courseDetailsTerm, courseDetailsDefinition);
+  }
+
+  courseArticle.append(
+    courseImage,
+    courseTitle,
+    courseDescription,
+    courseDetailList,
+  );
+
+  courseCard.append(courseArticle);
+  return courseCard;
+};
+
+const displayCourses = (courses) => {
+  const courseSection = document.querySelector("section");
+  const sectionHeading = document.createElement("h2");
+  sectionHeading.textContent = "Våra kurser";
+
+  courseSection.appendChild(sectionHeading);
+
+  if (courses.length === 0) {
+    const noCoursesAvailable = document.createElement("p");
+    noCoursesAvailable.textContent =
+      "Just nu har vi tyvärr inga pågående kurser.";
+
+    courseSection.appendChild(noCoursesAvailable);
+    return;
+  }
+
+  const courseList = document.createElement("ul");
+
+  for (const course of courses) {
+    courseList.appendChild(createCourseCard(course));
+  }
+
+  courseSection.appendChild(courseList);
+};
+
 document.addEventListener("DOMContentLoaded", initApp);
