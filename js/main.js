@@ -45,6 +45,10 @@ const createCourseCard = (course) => {
     ["Kurs start", course.courseIsBookable ? "Ja" : "Nej"],
   ];
 
+  if (course.courseIsPopular) {
+    courseCard.classList.add("popular");
+  }
+
   for (const [courseDetailLabel, courseDetailValue] of courseDetails) {
     const courseDetailsTerm = document.createElement("dt");
     courseDetailsTerm.textContent = courseDetailLabel;

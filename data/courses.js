@@ -8,6 +8,7 @@ const courses = [
     courseStartDate: "2027-05-01",
     courseIsBookable: true,
     courseDescription: "Denna kursen kommer lära dig allt inom JavaScript",
+    courseIsPopular: true,
   },
   {
     courseTitle: "HTML for Dummies",
@@ -18,6 +19,7 @@ const courses = [
     courseStartDate: "2027-03-01",
     courseIsBookable: false,
     courseDescription: "Denna kursen kommer lära dig allt inom HTML",
+    courseIsPopular: false,
   },
   {
     courseTitle: "CSS for Dummies",
@@ -28,5 +30,6 @@ const courses = [
     courseStartDate: "2027-04-01",
     courseIsBookable: true,
     courseDescription: "Denna kursen kommer lära dig allt inom CSS",
+    courseIsPopular: false,
   },
 ];
