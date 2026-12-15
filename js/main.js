@@ -94,13 +94,27 @@ const displayCourses = (courses) => {
     return;
   }
 
+  const coursePopular = courses.filter((course) => course.courseIsPopular);
+  const courseOther = courses.filter((course) => !course.courseIsPopular);
   const courseList = document.createElement("ul");
 
-  for (const course of courses) {
+  for (const course of coursePopular) {
     courseList.appendChild(createCourseCard(course));
   }
 
   courseSection.appendChild(courseList);
+
+  const courseShowMoreBtn = document.createElement("button");
+  courseShowMoreBtn.textContent = "Visa fler kurser";
+  courseSection.appendChild(courseShowMoreBtn);
+
+  courseShowMoreBtn.addEventListener("click", () => {
+    for (const course of courseOther) {
+      courseList.appendChild(createCourseCard(course));
+    }
+
+    courseShowMoreBtn.remove();
+  });
 };
 
 document.addEventListener("DOMContentLoaded", initApp);
