@@ -6,6 +6,7 @@ const users = [
     userEmail: "admin@admin.se",
     userPhoneNumber: "000 000 00 00",
     userAdress: "Adminvägen 1",
+    userCourses: [],
     userIsAdmin: true,
   },
   {
@@ -15,6 +16,17 @@ const users = [
     userEmail: "kalle@kallekalas.se",
     userPhoneNumber: "000 000 00 00",
     userAdress: "Kallevägen 1",
+    userCourses: [],
+    userIsAdmin: false,
+  },
+  {
+    userId: 2,
+    userName: "eva",
+    userPassword: "katt123",
+    userEmail: "eva@evassson.se",
+    userPhoneNumber: "000 000 00 00",
+    userAdress: "evavägen 1",
+    userCourses: [],
     userIsAdmin: false,
   },
 ];

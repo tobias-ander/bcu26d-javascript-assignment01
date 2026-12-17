@@ -1,5 +1,6 @@
 const courses = [
   {
+    courseId: 0,
     courseTitle: "JavaScript for Dummies",
     courseCode: "JS101",
     courseDurationDays: 31,
@@ -11,6 +12,7 @@ const courses = [
     courseIsPopular: true,
   },
   {
+    courseId: 1,
     courseTitle: "HTML for Dummies",
     courseCode: "WEB101",
     courseDurationDays: 31,
@@ -22,6 +24,7 @@ const courses = [
     courseIsPopular: false,
   },
   {
+    courseId: 2,
     courseTitle: "CSS for Dummies",
     courseCode: "CSS101",
     courseDurationDays: 31,
@@ -33,6 +36,7 @@ const courses = [
     courseIsPopular: false,
   },
   {
+    courseId: 3,
     courseTitle: "TypeScript for Dummies",
     courseCode: "TS101",
     courseDurationDays: 31,
@@ -44,6 +48,7 @@ const courses = [
     courseIsPopular: true,
   },
   {
+    courseId: 4,
     courseTitle: "TailWind for Dummies",
     courseCode: "TW101",
     courseDurationDays: 31,
@@ -55,6 +60,7 @@ const courses = [
     courseIsPopular: false,
   },
   {
+    courseId: 5,
     courseTitle: "C for Dummies",
     courseCode: "C101",
     courseDurationDays: 31,
