@@ -13,12 +13,12 @@ const createCourseCard = (course) => {
   courseDescription.textContent = course.courseDescription;
 
   const courseDetailList = document.createElement("dl");
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
   const courseDetails = [
     ["Kurs start", course.courseStartDate],
     ["Varaktighet", `${course.courseDurationDays} dagar`],
     ["Kursformat", course.courseFormat],
-    ["Kurs start", course.courseIsBookable ? "Ja" : "Nej"],
   ];
 
   if (course.courseIsPopular) {
@@ -42,12 +42,31 @@ const createCourseCard = (course) => {
     courseDetailList,
   );
 
+  if (course.courseIsBookable && loggedInUser && !loggedInUser.userIsAdmin) {
+    const courseBookingBtn = document.createElement("button");
+
+    courseBookingBtn.textContent = "Boka kurs";
+    courseArticle.appendChild(courseBookingBtn);
+
+    courseBookingBtn.addEventListener("click", () =>
+      handleBookingDialog(course),
+    );
+  }
+
+  if (!course.courseIsBookable) {
+    const courseFullyBooked = document.createElement("p");
+    courseFullyBooked.textContent = "Alla platser är tyvärr bokade.";
+    courseArticle.appendChild(courseFullyBooked);
+  }
+
   courseCard.append(courseArticle);
   return courseCard;
 };
 
 const displayCourses = (courses) => {
   const courseSection = document.querySelector("section");
+  courseSection.innerHTML = "";
+
   const sectionHeading = document.createElement("h2");
   sectionHeading.textContent = "Våra kurser";
 

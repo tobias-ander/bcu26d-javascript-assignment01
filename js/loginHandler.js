@@ -39,6 +39,7 @@ const handleLoginSubmit = (login) => {
 
   loginDialog.close();
   updateLoginNavBtn();
+  displayCourses(getFromStorage("courses"));
 };
 
 const updateLoginNavBtn = () => {
@@ -53,6 +54,7 @@ const updateLoginNavBtn = () => {
 const handleLoginNavBtnClick = () => {
   if (localStorage.getItem("loggedInUser")) {
     localStorage.removeItem("loggedInUser");
+    displayCourses(getFromStorage("courses"));
     updateLoginNavBtn();
     return;
   }

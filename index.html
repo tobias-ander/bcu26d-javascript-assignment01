@@ -12,6 +12,7 @@
     <script src="js/storageHandler.js" defer></script>
     <script src="js/courseHandler.js" defer></script>
     <script src="js/loginHandler.js" defer></script>
+    <script src="js/bookingHandler.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -34,6 +35,48 @@
           <input id="password" type="password" />
           <p id="login-message"></p>
           <button id="login-submit-btn">Logga in</button>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="booking-dialog">
+      <button id="booking-dialog-close-btn" type="button">Stäng</button>
+      <div>
+        <h4>Boka kurs</h4>
+        <p>Stämmer dina uppgifter? Fyll annars i dina rätta uppgifter.</p>
+        <form>
+          <label for="booking-user-name">Namn</label>
+          <input
+            id="booking-user-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+          />
+          <label for="booking-user-adress">Faktureringsadress</label>
+          <input
+            id="booking-user-adress"
+            name="adress"
+            type="text"
+            autocomplete="street-address"
+            required
+          />
+          <label for="booking-user-email">E-post</label>
+          <input
+            id="booking-user-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+          <label for="booking-user-phone">Mobilnummer</label>
+          <input
+            id="booking-user-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+          />
+          <button id="booking-submit-btn" type="submit">Boka</button>
         </form>
       </div>
     </dialog>
