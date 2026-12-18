@@ -8,27 +8,8 @@ const initApp = () => {
   }
 
   const coursesAvailable = getFromStorage("courses");
-  const mainNavLinks = navLinks;
 
-  handleMainNav(mainNavLinks);
   displayCourses(coursesAvailable);
-};
-
-const handleMainNav = (links) => {
-  const nav = document.querySelector("nav");
-  const ul = document.createElement("ul");
-  const navLinkPrefix = location.href.includes("/pages/") ? "../" : "";
-  nav.appendChild(ul);
-
-  for (let link of links) {
-    const li = document.createElement("li");
-    const anchor = document.createElement("a");
-    anchor.href = `${navLinkPrefix}${link.url}`;
-    anchor.textContent = link.title;
-
-    li.appendChild(anchor);
-    ul.appendChild(li);
-  }
 };
 
 document.addEventListener("DOMContentLoaded", initApp);
