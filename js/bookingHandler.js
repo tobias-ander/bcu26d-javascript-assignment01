@@ -46,26 +46,26 @@ const handleBookingSubmit = (booking) => {
   if (userAlreadyBooked.length > 0) {
     bookingForm.style.display = "none";
     bookingDialogTitle.textContent = `Du är redan bokad för kursen ${userSelectedCourse.courseTitle} (${userSelectedCourse.courseCode})`;
-    bookingDialogParagraph.textContent = `Se "Mina kurser" för mer infomration.`;
+    bookingDialogParagraph.textContent = `Se "Mina kurser" för mer information.`;
     return;
   }
 
   const newUserBooking = {
     userId: currentUser.userId,
-    courseCode: selectedCourseBooking.courseCode,
-    courseTitle: selectedCourseBooking.courseTitle,
+    courseCode: userSelectedCourse.courseCode,
+    courseTitle: userSelectedCourse.courseTitle,
     bookingUserName: bookingUserName.value,
     bookingUserAdress: bookingUserAdress.value,
     bookingUserEmail: bookingUserEmail.value,
     bookingUserPhone: bookingUserPhone.value,
   };
 
-  userObject.userCourses.push(selectedCourseBooking.courseId);
+  userObject.userCourses.push(userSelectedCourse.courseId);
   localStorage.setItem("users", JSON.stringify(allUsers));
   writeToStorage(newUserBooking, "bookings");
 
   bookingForm.style.display = "none";
-  bookingDialogTitle.textContent = `Tack för din bokning av kursen ${selectedCourseBooking.courseTitle} (${selectedCourseBooking.courseCode})!`;
+  bookingDialogTitle.textContent = `Tack för din bokning av kursen ${userSelectedCourse.courseTitle} (${userSelectedCourse.courseCode})!`;
   bookingDialogParagraph.textContent = `Du är nu bokad och kommer få mer information via din e-post ${bookingUserEmail.value}.`;
 };
 

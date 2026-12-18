@@ -64,8 +64,11 @@ const createCourseCard = (course) => {
 };
 
 const displayCourses = (courses) => {
-  const courseSection = document.querySelector("section");
-  courseSection.innerHTML = "";
+  const courseSection = document.querySelector("main section");
+
+  while (courseSection.firstChild) {
+    courseSection.removeChild(courseSection.firstChild);
+  }
 
   const sectionHeading = document.createElement("h2");
   sectionHeading.textContent = "Våra kurser";
