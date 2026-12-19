@@ -30,10 +30,22 @@
         <h4>Logga in här</h4>
         <p>Logga in för att boka kurs eller lägga till en ny</p>
         <form>
-          <label for="user-name">Användarnamn</label>
-          <input id="user-name" type="text" />
+          <label for="login-email">E-post</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+          />
           <label for="password">Lösenord</label>
-          <input id="password" type="password" />
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
           <p id="login-message"></p>
           <button id="login-submit-btn">Logga in</button>
         </form>
@@ -45,22 +57,51 @@
         <h4>Boka kurs</h4>
         <p>Stämmer dina uppgifter? Fyll annars i dina rätta uppgifter.</p>
         <form>
-          <label for="booking-user-name">Namn</label>
+          <label for="booking-format">Kursformat</label>
+          <select id="booking-format" name="format" required></select>
+          <label for="booking-user-first-name">Förnamn</label>
           <input
-            id="booking-user-name"
-            name="name"
+            id="booking-user-first-name"
+            name="firstName"
             type="text"
-            autocomplete="name"
+            autocomplete="given-name"
             required
           />
-          <label for="booking-user-adress">Faktureringsadress</label>
+          <label for="booking-user-last-name">Efternamn</label>
           <input
-            id="booking-user-adress"
-            name="adress"
+            id="booking-user-last-name"
+            name="lastName"
             type="text"
-            autocomplete="street-address"
+            autocomplete="family-name"
             required
           />
+          <fieldset>
+            <legend>Faktureringsadress</legend>
+            <label for="booking-user-street">Gatuadress</label>
+            <input
+              id="booking-user-street"
+              name="street"
+              type="text"
+              autocomplete="address-line1"
+              required
+            />
+            <label for="booking-user-postal-code">Postnummer</label>
+            <input
+              id="booking-user-postal-code"
+              name="postalCode"
+              type="text"
+              autocomplete="postal-code"
+              required
+            />
+            <label for="booking-user-city">Ort</label>
+            <input
+              id="booking-user-city"
+              name="city"
+              type="text"
+              autocomplete="address-level2"
+              required
+            />
+          </fieldset>
           <label for="booking-user-email">E-post</label>
           <input
             id="booking-user-email"

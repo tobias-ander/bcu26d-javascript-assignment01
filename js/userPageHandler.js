@@ -12,10 +12,13 @@ const initUserPage = () => {
   const userInfoHeading = document.createElement("h2");
   const userInfoList = document.createElement("dl");
   const userInfoDetails = [
-    ["Användarnamn", currentUser.userName],
+    ["Namn", `${currentUser.userFirstName} ${currentUser.userLastName}`],
     ["E-post", currentUser.userEmail],
     ["Mobilnummer", currentUser.userPhoneNumber],
-    ["Adress", currentUser.userAdress],
+    [
+      "Faktureringsadress",
+      `${currentUser.userAdressStreet}, ${currentUser.userAdressPostalCode} ${currentUser.userAdressCity}`,
+    ],
   ];
 
   const userCoursesHeading = document.createElement("h2");

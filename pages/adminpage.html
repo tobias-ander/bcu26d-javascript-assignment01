@@ -17,7 +17,53 @@
     </header>
     <main>
       <h1>Admin</h1>
-      <section id="admin-page-add-course"></section>
+      <section id="admin-page-add-course">
+        <h4>Lägg till ny kurs</h4>
+        <p>Lägg till en ny kurs här.</p>
+        <form>
+          <label for="course-title">Kurstitel</label>
+          <input
+            id="course-title"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+          />
+          <label for="course-code">Kurskod</label>
+          <input
+            id="course-code"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+          />
+          <label for="course-start-date">Kursens startdatum</label>
+          <input
+            id="course-start-date"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+          />
+          <label for="course-end-date">Kursens slutdatum</label>
+          <input
+            id="course-end-date"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+          />
+          <label for="course-price">Kostnad för kursen</label>
+          <input
+            id="course-price"
+            name="adress"
+            type="text"
+            autocomplete="street-address"
+            required
+          />
+          <button id="add-course-btn" type="submit">Lägg till ny kurs</button>
+        </form>
+      </section>
       <section id="admin-page-courses"></section>
       <section id="admin-page-bookings"></section>
     </main>

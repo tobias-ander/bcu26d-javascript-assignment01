@@ -2,7 +2,7 @@ const loginNavBtn = document.querySelector("#login-nav-btn");
 const loginDialog = document.querySelector("#login-dialog");
 const loginDialogCloseBtn = document.querySelector("#login-dialog-close-btn");
 const loginForm = document.querySelector("#login-dialog form");
-const loginUserName = document.querySelector("#user-name");
+const loginEmail = document.querySelector("#login-email");
 const loginPassword = document.querySelector("#password");
 const loginMessage = document.querySelector("#login-message");
 
@@ -13,27 +13,30 @@ const handleLoginSubmit = (login) => {
 
   const loginUser = availableUsers.find(
     (user) =>
-      user.userName === loginUserName.value &&
+      user.userEmail === loginEmail.value &&
       user.userPassword === loginPassword.value,
   );
 
   if (!loginUser) {
-    loginMessage.textContent = "Fel användarnamn eller lösenord.";
+    loginMessage.textContent = "Fel e-post eller lösenord.";
     return;
   }
 
   const loggedInUser = {
     userId: loginUser.userId,
-    userName: loginUser.userName,
+    userFirstName: loginUser.userFirstName,
+    userLastName: loginUser.userLastName,
     userIsAdmin: loginUser.userIsAdmin,
     userEmail: loginUser.userEmail,
     userPhoneNumber: loginUser.userPhoneNumber,
-    userAdress: loginUser.userAdress,
+    userAdressStreet: loginUser.userAdressStreet,
+    userAdressPostalCode: loginUser.userAdressPostalCode,
+    userAdressCity: loginUser.userAdressCity,
   };
 
   localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
 
-  loginUserName.value = "";
+  loginEmail.value = "";
   loginPassword.value = "";
   loginMessage.textContent = "";
 
