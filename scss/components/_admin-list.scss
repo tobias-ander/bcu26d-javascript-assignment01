@@ -1,0 +1,26 @@
+#admin-page-courses ul,
+#admin-page-bookings ul,
+#user-page-courses ul {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+  list-style-type: "";
+}
+
+#admin-page-courses li,
+#admin-page-bookings li,
+#user-page-courses li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+}
+
+#admin-page-courses li + li,
+#admin-page-bookings li + li,
+#user-page-courses li + li {
+  border-top: 1px solid var(--color-border);
+}

@@ -1,0 +1,46 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 32rem;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+label,
+legend {
+  margin-block-start: var(--space-xs);
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-s);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-s);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0 var(--space-xs) 0 0;
+  vertical-align: middle;
+  accent-color: var(--color-accent);
+}
+
+form > button {
+  margin-block-start: var(--space-s);
+}

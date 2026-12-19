@@ -1,0 +1,42 @@
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  min-height: 2.75rem;
+  padding-inline: var(--space-l);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--color-accent-hover);
+  background-color: var(--color-accent-hover);
+}
+
+header button,
+dialog > button,
+#admin-page-courses button {
+  background-color: transparent;
+  color: var(--color-accent);
+}
+
+header button:hover,
+dialog > button:hover,
+#admin-page-courses button:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+}
