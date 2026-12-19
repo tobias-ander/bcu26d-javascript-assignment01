@@ -18,49 +18,69 @@
     <main>
       <h1>Admin</h1>
       <section id="admin-page-add-course">
-        <h4>Lägg till ny kurs</h4>
-        <p>Lägg till en ny kurs här.</p>
-        <form>
+        <h2>Lägg till en ny kurs</h2>
+        <p>Fyll i fälten för att lägga till en ny kurs.</p>
+        <form autocomplete="off">
           <label for="course-title">Kurstitel</label>
-          <input
-            id="course-title"
-            name="name"
-            type="text"
-            autocomplete="name"
-            required
-          />
+          <input id="course-title" name="courseTitle" type="text" required />
           <label for="course-code">Kurskod</label>
-          <input
-            id="course-code"
-            name="name"
-            type="text"
-            autocomplete="name"
+          <input id="course-code" name="courseCode" type="text" required />
+          <label for="course-description">Beskrivning</label>
+          <textarea
+            id="course-description"
+            name="courseDescription"
+            rows="4"
             required
-          />
-          <label for="course-start-date">Kursens startdatum</label>
+          ></textarea>
+          <label for="course-start-date">Startdatum</label>
           <input
             id="course-start-date"
-            name="name"
-            type="text"
-            autocomplete="name"
+            name="courseStartDate"
+            type="date"
             required
           />
-          <label for="course-end-date">Kursens slutdatum</label>
+          <label for="course-end-date">Slutdatum</label>
           <input
             id="course-end-date"
-            name="name"
-            type="text"
-            autocomplete="name"
+            name="courseEndDate"
+            type="date"
             required
           />
-          <label for="course-price">Kostnad för kursen</label>
+          <label for="course-format">Kursformat</label>
+          <select id="course-format" name="courseFormat" required>
+            <option value="">Välj format</option>
+            <option value="0">Klassrum</option>
+            <option value="1">Distans</option>
+            <option value="2">Klassrum och distans</option>
+          </select>
+          <label for="course-image">Bild</label>
+          <select id="course-image" name="courseImgUrl" required>
+            <option value="">Välj bild</option>
+            <option value="assets/images/javascript.jpg">JavaScript</option>
+            <option value="assets/images/html-css.jpg">HTML och CSS</option>
+            <option value="assets/images/scss.jpg">SCSS</option>
+            <option value="assets/images/typescript.jpg">TypeScript</option>
+            <option value="assets/images/git.jpg">Git</option>
+            <option value="assets/images/wcag.jpg">Tillgänglighet</option>
+          </select>
+          <label for="course-price">Pris</label>
           <input
             id="course-price"
-            name="adress"
-            type="text"
-            autocomplete="street-address"
+            name="coursePrice"
+            type="number"
+            min="0"
+            step="1"
             required
           />
+          <input
+            id="course-is-popular"
+            name="courseIsPopular"
+            type="checkbox"
+          />
+          <label for="course-is-popular"
+            >Populär kurs (visas överst i kursöversikten)</label
+          >
+          <p id="add-course-message"></p>
           <button id="add-course-btn" type="submit">Lägg till ny kurs</button>
         </form>
       </section>

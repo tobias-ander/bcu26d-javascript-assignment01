@@ -1,42 +1,61 @@
-const initAdminPage = () => {
-  const allCourses = getFromStorage("courses");
-  const adminPageCourses = document.querySelector("#admin-page-courses");
-  const adminCoursesHeading = document.createElement("h2");
-  const adminCoursesList = document.createElement("ul");
-  const adminAddCoursesHeading = document.createElement("h2");
+const courseForm = document.querySelector("#admin-page-add-course form");
+const courseTitleInput = document.querySelector("#course-title");
+const courseCodeInput = document.querySelector("#course-code");
+const courseDescriptionInput = document.querySelector("#course-description");
+const courseStartDateInput = document.querySelector("#course-start-date");
+const courseEndDateInput = document.querySelector("#course-end-date");
+const courseFormatSelect = document.querySelector("#course-format");
+const courseImageSelect = document.querySelector("#course-image");
+const coursePriceInput = document.querySelector("#course-price");
+const courseIsPopularCheckbox = document.querySelector("#course-is-popular");
+const courseMessage = document.querySelector("#add-course-message");
+const courseList = document.createElement("ul");
 
-  adminCoursesHeading.textContent = "Hantera befintliga kurser";
-  for (const course of allCourses) {
-    adminCoursesList.appendChild(handleAdminCourseItems(course));
+const initAdminPage = () => {
+  const courses = getFromStorage("courses");
+  const bookings = getFromStorage("bookings");
+  const courseSection = document.querySelector("#admin-page-courses");
+  const courseHeading = document.createElement("h2");
+
+  courseHeading.textContent = "Hantera befintliga kurser";
+  for (const course of courses) {
+    courseList.appendChild(createCourseItem(course));
   }
-  adminPageCourses.append(adminCoursesHeading, adminCoursesList);
+  courseSection.append(courseHeading, courseList);
+  displayBookings(bookings);
 };
 
-const handleAdminCourseItems = (course) => {
-  const adminCourseItem = document.createElement("li");
-  const adminCourseDeleteBtn = document.createElement("button");
+const createCourseItem = (course) => {
+  const courseItem = document.createElement("li");
+  const courseDeleteBtn = document.createElement("button");
 
-  adminCourseItem.textContent = `${course.courseTitle} (${course.courseCode})`;
-  adminCourseDeleteBtn.textContent = "Ta bort";
-  adminCourseItem.appendChild(adminCourseDeleteBtn);
+  courseItem.textContent = `${course.courseTitle} (${course.courseCode})`;
+  courseDeleteBtn.textContent = "Ta bort";
+  courseItem.appendChild(courseDeleteBtn);
 
-  adminCourseDeleteBtn.addEventListener("click", () =>
-    handleAdminDeleteCourse(course, adminCourseItem),
+  courseDeleteBtn.addEventListener("click", () =>
+    deleteCourse(course, courseItem),
   );
 
-  return adminCourseItem;
+  return courseItem;
 };
 
-const handleAdminDeleteCourse = (course, adminCourseItem) => {
-  const allCourses = getFromStorage("courses");
-  const adminRemainingCourses = allCourses.filter(
+const deleteCourse = (course, courseItem) => {
+  const courses = getFromStorage("courses");
+  const users = getFromStorage("users");
+  const bookings = getFromStorage("bookings");
+
+  const courseRemaining = courses.filter(
     (storedCourse) => storedCourse.courseId !== course.courseId,
   );
 
-  localStorage.setItem("courses", JSON.stringify(adminRemainingCourses));
+  const bookingRemaining = bookings.filter(
+    (booking) => booking.courseId !== course.courseId,
+  );
 
-  const allUsers = getFromStorage("users");
-  for (const user of allUsers) {
+  localStorage.setItem("courses", JSON.stringify(courseRemaining));
+
+  for (const user of users) {
     let userCourseIds = user.userCourses;
     userCourseIds = userCourseIds.filter(
       (courseId) => courseId !== course.courseId,
@@ -44,11 +63,68 @@ const handleAdminDeleteCourse = (course, adminCourseItem) => {
     user.userCourses = userCourseIds;
   }
 
-  localStorage.setItem("users", JSON.stringify(allUsers));
+  localStorage.setItem("users", JSON.stringify(users));
+  localStorage.setItem("bookings", JSON.stringify(bookingRemaining));
+  displayBookings(bookingRemaining);
 
-  adminCourseItem.remove();
+  courseItem.remove();
 };
 
-const handleAdminNewCourse = () => {};
+const createNewCourse = (newCourseSubmit) => {
+  newCourseSubmit.preventDefault();
+  const courses = getFromStorage("courses");
 
+  const courseStartDate = Date.parse(courseStartDateInput.value);
+  const courseEndDate = Date.parse(courseEndDateInput.value);
+  const courseDateDifference = courseEndDate - courseStartDate;
+  const courseDurationDays = courseDateDifference / (1000 * 3600 * 24) + 1;
+  const newCourseId = courses.length === 0 ? 0 : courses.at(-1).courseId + 1;
+
+  const newCourse = {
+    courseId: newCourseId,
+    courseTitle: courseTitleInput.value,
+    courseCode: courseCodeInput.value,
+    courseDurationDays: courseDurationDays,
+    courseFormat: parseInt(courseFormatSelect.value),
+    courseImgUrl: courseImageSelect.value,
+    courseStartDate: courseStartDateInput.value,
+    courseEndDate: courseEndDateInput.value,
+    courseDescription: courseDescriptionInput.value,
+    coursePrice: parseInt(coursePriceInput.value),
+    courseIsPopular: courseIsPopularCheckbox.checked,
+  };
+
+  if (courseEndDate < courseStartDate) {
+    courseMessage.textContent = "Slutdatumet kan inte vara före startdatumet";
+    return;
+  }
+
+  writeToStorage(newCourse, "courses");
+  courseList.appendChild(createCourseItem(newCourse));
+  courseForm.reset();
+  courseMessage.textContent = `Kursen ${newCourse.courseTitle} (${newCourse.courseCode}) är nu tillagd.`;
+};
+
+const displayBookings = (bookings) => {
+  const bookingSection = document.querySelector("#admin-page-bookings");
+  const bookingHeading = document.createElement("h2");
+  const bookingList = document.createElement("ul");
+
+  bookingHeading.textContent = "Kundbokningar";
+
+  while (bookingSection.firstChild) {
+    bookingSection.removeChild(bookingSection.firstChild);
+  }
+
+  for (const booking of bookings) {
+    const bookingItem = document.createElement("li");
+
+    bookingItem.textContent = `${booking.bookingUserFirstName} ${booking.bookingUserLastName}: ${booking.courseTitle} (${booking.courseCode})`;
+    bookingList.appendChild(bookingItem);
+  }
+
+  bookingSection.append(bookingHeading, bookingList);
+};
+
+courseForm.addEventListener("submit", createNewCourse);
 document.addEventListener("DOMContentLoaded", initAdminPage);

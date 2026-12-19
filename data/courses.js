@@ -7,7 +7,7 @@ const courses = [
     courseCode: "JS101",
     courseDurationDays: 12,
     courseFormat: 2,
-    courseImgUrl: "../assets/images/javascript.jpg",
+    courseImgUrl: "assets/images/javascript.jpg",
     courseStartDate: "2027-02-01",
     courseEndDate: "2027-02-12",
     courseDescription:
@@ -21,7 +21,7 @@ const courses = [
     courseCode: "WEB101",
     courseDurationDays: 5,
     courseFormat: 1,
-    courseImgUrl: "../assets/images/html-css.jpg",
+    courseImgUrl: "assets/images/html-css.jpg",
     courseStartDate: "2027-03-01",
     courseEndDate: "2027-03-05",
     courseDescription:
@@ -35,7 +35,7 @@ const courses = [
     courseCode: "WEB201",
     courseDurationDays: 5,
     courseFormat: 0,
-    courseImgUrl: "../assets/images/scss.jpg",
+    courseImgUrl: "assets/images/scss.jpg",
     courseStartDate: "2027-03-15",
     courseEndDate: "2027-03-19",
     courseDescription:
@@ -49,7 +49,7 @@ const courses = [
     courseCode: "JS201",
     courseDurationDays: 12,
     courseFormat: 2,
-    courseImgUrl: "../assets/images/typescript.jpg",
+    courseImgUrl: "assets/images/typescript.jpg",
     courseStartDate: "2027-04-05",
     courseEndDate: "2027-04-16",
     courseDescription:
@@ -63,7 +63,7 @@ const courses = [
     courseCode: "DEV101",
     courseDurationDays: 2,
     courseFormat: 1,
-    courseImgUrl: "../assets/images/git.jpg",
+    courseImgUrl: "assets/images/git.jpg",
     courseStartDate: "2027-04-26",
     courseEndDate: "2027-04-27",
     courseDescription:
@@ -77,7 +77,7 @@ const courses = [
     courseCode: "UX201",
     courseDurationDays: 5,
     courseFormat: 0,
-    courseImgUrl: "../assets/images/wcag.jpg",
+    courseImgUrl: "assets/images/wcag.jpg",
     courseStartDate: "2027-05-10",
     courseEndDate: "2027-05-14",
     courseDescription:
