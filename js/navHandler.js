@@ -1,3 +1,5 @@
+const logoutBtn = document.querySelector("#logout-btn");
+
 const handleMainNav = (links) => {
   const nav = document.querySelector("nav");
   const navLinkPrefix = location.href.includes("/pages/") ? "../" : "";
@@ -29,5 +31,14 @@ const handleMainNav = (links) => {
     }
   }
 };
+
+const handleLogOutEvent = () => {
+  localStorage.removeItem("loggedInUser");
+  location.href = "../index.html";
+};
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", handleLogOutEvent);
+}
 
 document.addEventListener("DOMContentLoaded", () => handleMainNav(navLinks));

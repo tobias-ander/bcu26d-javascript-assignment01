@@ -1,0 +1,16 @@
+{
+  "name": "bcu26d-inl-1-javascript-tobias-ander",
+  "version": "1.0.0",
+  "description": "West Coast Education",
+  "private": true,
+  "scripts": {
+    "dev": "sass --watch scss/main.scss css/main.css --style=expanded",
+    "build": "sass scss/main.scss css/main.css --style=compressed --no-source-map",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "sass": "1.108.2"
+  }
+}
