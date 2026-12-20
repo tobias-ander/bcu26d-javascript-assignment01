@@ -9,6 +9,9 @@
 @use "layout/footer";
 
 /* -- Component -- */
+@use "components/hero";
+@use "components/benefits";
+@use "components/steps";
 @use "components/button";
 @use "components/course-card";
 @use "components/definition-list";

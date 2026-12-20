@@ -1,4 +1,5 @@
-button {
+button,
+#hero a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -11,9 +12,11 @@ button {
   color: var(--color-on-accent);
   font-weight: 700;
   cursor: pointer;
+  text-decoration: none;
 }
 
-button:hover {
+button:hover,
+#hero a:hover {
   border-color: var(--color-accent-hover);
   background-color: var(--color-accent-hover);
 }

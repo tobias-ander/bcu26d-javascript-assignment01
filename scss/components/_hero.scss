@@ -1,0 +1,26 @@
+@use "../abstracts/mixins" as bp;
+
+#hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-m);
+  min-height: 24rem;
+  padding: var(--space-2xl) var(--space-l);
+  border-radius: var(--radius-m);
+  background-image:
+    linear-gradient(rgb(15 23 42 / 75%), rgb(15 23 42 / 75%)),
+    url("../assets/images/hero.jpg");
+  background-position: center;
+  background-size: cover;
+  color: #ffffff;
+
+  @include bp.from-desktop {
+    padding-inline: var(--space-2xl);
+  }
+}
+
+#hero p {
+  color: #e2e8f0;
+  font-size: 1.125rem;
+}

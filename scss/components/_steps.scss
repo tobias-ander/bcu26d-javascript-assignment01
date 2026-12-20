@@ -1,0 +1,30 @@
+#steps > ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-l);
+  list-style-type: "";
+  counter-reset: step;
+}
+
+#steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  counter-increment: step;
+}
+
+#steps li::before {
+  content: counter(step) / "";
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+
+#steps p {
+  color: var(--color-text-muted);
+}
