@@ -23,14 +23,14 @@ button:hover,
 
 header button,
 dialog > button,
-#admin-page-courses button {
+#manage-courses button {
   background-color: transparent;
   color: var(--color-accent);
 }
 
 header button:hover,
 dialog > button:hover,
-#admin-page-courses button:hover {
+#manage-courses button:hover {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
   color: var(--color-on-accent);

@@ -6,8 +6,8 @@ const initUserPage = () => {
     (user) => user.userId === currentUser.userId,
   );
 
-  const userPageInfo = document.querySelector("#user-page-info");
-  const userPageCourses = document.querySelector("#user-page-courses");
+  const userInfoSection = document.querySelector("#user-page-info");
+  const userCourseSection = document.querySelector("#user-page-courses");
 
   const userInfoHeading = document.createElement("h2");
   const userInfoList = document.createElement("dl");
@@ -21,8 +21,8 @@ const initUserPage = () => {
     ],
   ];
 
-  const userCoursesHeading = document.createElement("h2");
-  const userCoursesList = document.createElement("ul");
+  const userCourseHeading = document.createElement("h2");
+  const userCourseList = document.createElement("ul");
 
   userInfoHeading.textContent = "Mina uppgifter";
 
@@ -35,15 +35,15 @@ const initUserPage = () => {
     userInfoList.append(userInfoTerm, userInfoDefinition);
   }
 
-  userPageInfo.append(userInfoHeading, userInfoList);
+  userInfoSection.append(userInfoHeading, userInfoList);
 
-  userCoursesHeading.textContent = "Mina bokade kurser";
+  userCourseHeading.textContent = "Mina bokade kurser";
 
   if (userObject.userCourses.length === 0) {
-    const userNoCourses = document.createElement("p");
-    userNoCourses.textContent = "Du har inga bokade kurser";
+    const userCourseEmptyMessage = document.createElement("p");
+    userCourseEmptyMessage.textContent = "Du har inga bokade kurser";
 
-    userPageCourses.append(userCoursesHeading, userNoCourses);
+    userCourseSection.append(userCourseHeading, userCourseEmptyMessage);
     return;
   }
 
@@ -52,13 +52,13 @@ const initUserPage = () => {
       (course) => course.courseId === courseId,
     );
 
-    const userCourseListItem = document.createElement("li");
+    const userCourseItem = document.createElement("li");
 
-    userCourseListItem.textContent = `${bookedCourse.courseTitle} (${bookedCourse.courseCode})`;
-    userCoursesList.append(userCourseListItem);
+    userCourseItem.textContent = `${bookedCourse.courseTitle} (${bookedCourse.courseCode})`;
+    userCourseList.append(userCourseItem);
   }
 
-  userPageCourses.append(userCoursesHeading, userCoursesList);
+  userCourseSection.append(userCourseHeading, userCourseList);
 };
 
 document.addEventListener("DOMContentLoaded", initUserPage);

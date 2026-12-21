@@ -1,16 +1,16 @@
 const createCourseCard = (course) => {
-  const courseCard = document.createElement("li");
-  const courseArticle = document.createElement("article");
+  const courseCardItem = document.createElement("li");
+  const courseCardArticle = document.createElement("article");
 
-  const courseImage = document.createElement("img");
-  courseImage.src = course.courseImgUrl;
-  courseImage.alt = `Banner för ${course.courseTitle} (${course.courseCode})`;
+  const courseCardImage = document.createElement("img");
+  courseCardImage.src = course.courseImgUrl;
+  courseCardImage.alt = `Banner för ${course.courseTitle} (${course.courseCode})`;
 
-  const courseTitle = document.createElement("h3");
-  courseTitle.textContent = `${course.courseTitle} (${course.courseCode})`;
+  const courseCardHeading = document.createElement("h3");
+  courseCardHeading.textContent = `${course.courseTitle} (${course.courseCode})`;
 
-  const courseDescription = document.createElement("p");
-  courseDescription.textContent = course.courseDescription;
+  const courseCardText = document.createElement("p");
+  courseCardText.textContent = course.courseDescription;
 
   const courseDetailList = document.createElement("dl");
   const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
@@ -24,23 +24,23 @@ const createCourseCard = (course) => {
   ];
 
   if (course.courseIsPopular) {
-    courseCard.classList.add("popular");
+    courseCardItem.classList.add("popular");
   }
 
   for (const [courseDetailLabel, courseDetailValue] of courseDetails) {
-    const courseDetailsTerm = document.createElement("dt");
-    courseDetailsTerm.textContent = courseDetailLabel;
+    const courseDetailTerm = document.createElement("dt");
+    courseDetailTerm.textContent = courseDetailLabel;
 
-    const courseDetailsDefinition = document.createElement("dd");
-    courseDetailsDefinition.textContent = courseDetailValue;
+    const courseDetailDefinition = document.createElement("dd");
+    courseDetailDefinition.textContent = courseDetailValue;
 
-    courseDetailList.append(courseDetailsTerm, courseDetailsDefinition);
+    courseDetailList.append(courseDetailTerm, courseDetailDefinition);
   }
 
-  courseArticle.append(
-    courseImage,
-    courseTitle,
-    courseDescription,
+  courseCardArticle.append(
+    courseCardImage,
+    courseCardHeading,
+    courseCardText,
     courseDetailList,
   );
 
@@ -48,15 +48,15 @@ const createCourseCard = (course) => {
     const courseBookingBtn = document.createElement("button");
 
     courseBookingBtn.textContent = "Boka kurs";
-    courseArticle.appendChild(courseBookingBtn);
+    courseCardArticle.appendChild(courseBookingBtn);
 
     courseBookingBtn.addEventListener("click", () =>
       handleBookingDialog(course),
     );
   }
 
-  courseCard.append(courseArticle);
-  return courseCard;
+  courseCardItem.append(courseCardArticle);
+  return courseCardItem;
 };
 
 const displayCourses = (courses) => {
@@ -66,17 +66,17 @@ const displayCourses = (courses) => {
     courseSection.removeChild(courseSection.firstChild);
   }
 
-  const sectionHeading = document.createElement("h2");
-  sectionHeading.textContent = "Våra kurser";
+  const courseHeading = document.createElement("h2");
+  courseHeading.textContent = "Våra kurser";
 
-  courseSection.appendChild(sectionHeading);
+  courseSection.appendChild(courseHeading);
 
   if (courses.length === 0) {
-    const noCoursesAvailable = document.createElement("p");
-    noCoursesAvailable.textContent =
+    const courseEmptyMessage = document.createElement("p");
+    courseEmptyMessage.textContent =
       "Just nu har vi tyvärr inga pågående kurser.";
 
-    courseSection.appendChild(noCoursesAvailable);
+    courseSection.appendChild(courseEmptyMessage);
     return;
   }
 

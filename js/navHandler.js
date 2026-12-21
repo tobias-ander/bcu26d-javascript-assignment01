@@ -1,6 +1,6 @@
 const logoutBtn = document.querySelector("#logout-btn");
 
-const handleMainNav = (links) => {
+const updateMainNav = (links) => {
   const nav = document.querySelector("nav");
   const navLinkPrefix = location.href.includes("/pages/") ? "../" : "";
   const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
@@ -11,34 +11,34 @@ const handleMainNav = (links) => {
     nav.removeChild(nav.firstChild);
   }
 
-  const ul = document.createElement("ul");
-  nav.appendChild(ul);
+  const navList = document.createElement("ul");
+  nav.appendChild(navList);
 
-  for (let link of links) {
-    const li = document.createElement("li");
+  for (const link of links) {
+    const navItem = document.createElement("li");
 
-    const anchor = document.createElement("a");
-    anchor.textContent = link.title;
-    anchor.href = `${navLinkPrefix}${link.url}`;
+    const navLink = document.createElement("a");
+    navLink.textContent = link.title;
+    navLink.href = `${navLinkPrefix}${link.url}`;
 
     if (
       link.access === "all" ||
       (link.access === "user" && userIsNotAdmin) ||
       (link.access === "admin" && userIsAdmin)
     ) {
-      li.appendChild(anchor);
-      ul.appendChild(li);
+      navItem.appendChild(navLink);
+      navList.appendChild(navItem);
     }
   }
 };
 
-const handleLogOutEvent = () => {
+const handleLogoutBtnClick = () => {
   localStorage.removeItem("loggedInUser");
   location.href = "../index.html";
 };
 
 if (logoutBtn) {
-  logoutBtn.addEventListener("click", handleLogOutEvent);
+  logoutBtn.addEventListener("click", handleLogoutBtnClick);
 }
 
-document.addEventListener("DOMContentLoaded", () => handleMainNav(navLinks));
+document.addEventListener("DOMContentLoaded", () => updateMainNav(navLinks));

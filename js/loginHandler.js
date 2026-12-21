@@ -2,47 +2,47 @@ const loginNavBtn = document.querySelector("#login-nav-btn");
 const loginDialog = document.querySelector("#login-dialog");
 const loginDialogCloseBtn = document.querySelector("#login-dialog-close-btn");
 const loginForm = document.querySelector("#login-dialog form");
-const loginEmail = document.querySelector("#login-email");
-const loginPassword = document.querySelector("#password");
+const loginEmailInput = document.querySelector("#login-email");
+const loginPasswordInput = document.querySelector("#login-password");
 const loginMessage = document.querySelector("#login-message");
 
-const handleLoginSubmit = (login) => {
-  login.preventDefault();
+const handleLoginSubmit = (loginSubmit) => {
+  loginSubmit.preventDefault();
 
-  const availableUsers = getFromStorage("users");
+  const users = getFromStorage("users");
 
-  const loginUser = availableUsers.find(
+  const matchingUser = users.find(
     (user) =>
-      user.userEmail === loginEmail.value &&
-      user.userPassword === loginPassword.value,
+      user.userEmail === loginEmailInput.value &&
+      user.userPassword === loginPasswordInput.value,
   );
 
-  if (!loginUser) {
+  if (!matchingUser) {
     loginMessage.textContent = "Fel e-post eller lösenord.";
     return;
   }
 
   const loggedInUser = {
-    userId: loginUser.userId,
-    userFirstName: loginUser.userFirstName,
-    userLastName: loginUser.userLastName,
-    userIsAdmin: loginUser.userIsAdmin,
-    userEmail: loginUser.userEmail,
-    userPhoneNumber: loginUser.userPhoneNumber,
-    userAdressStreet: loginUser.userAdressStreet,
-    userAdressPostalCode: loginUser.userAdressPostalCode,
-    userAdressCity: loginUser.userAdressCity,
+    userId: matchingUser.userId,
+    userFirstName: matchingUser.userFirstName,
+    userLastName: matchingUser.userLastName,
+    userIsAdmin: matchingUser.userIsAdmin,
+    userEmail: matchingUser.userEmail,
+    userPhoneNumber: matchingUser.userPhoneNumber,
+    userAdressStreet: matchingUser.userAdressStreet,
+    userAdressPostalCode: matchingUser.userAdressPostalCode,
+    userAdressCity: matchingUser.userAdressCity,
   };
 
   localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
 
-  loginEmail.value = "";
-  loginPassword.value = "";
+  loginEmailInput.value = "";
+  loginPasswordInput.value = "";
   loginMessage.textContent = "";
 
   loginDialog.close();
   updateLoginNavBtn();
-  handleMainNav(navLinks);
+  updateMainNav(navLinks);
   displayCourses(getFromStorage("courses"));
 };
 
@@ -60,7 +60,7 @@ const handleLoginNavBtnClick = () => {
     localStorage.removeItem("loggedInUser");
     displayCourses(getFromStorage("courses"));
     updateLoginNavBtn();
-    handleMainNav(navLinks);
+    updateMainNav(navLinks);
     return;
   }
 

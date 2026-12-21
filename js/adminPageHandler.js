@@ -1,20 +1,10 @@
-const courseForm = document.querySelector("#admin-page-add-course form");
-const courseTitleInput = document.querySelector("#course-title");
-const courseCodeInput = document.querySelector("#course-code");
-const courseDescriptionInput = document.querySelector("#course-description");
-const courseStartDateInput = document.querySelector("#course-start-date");
-const courseEndDateInput = document.querySelector("#course-end-date");
-const courseFormatSelect = document.querySelector("#course-format");
-const courseImageSelect = document.querySelector("#course-image");
-const coursePriceInput = document.querySelector("#course-price");
-const courseIsPopularCheckbox = document.querySelector("#course-is-popular");
-const courseMessage = document.querySelector("#add-course-message");
+const courseForm = document.querySelector("#add-course form");
 const courseList = document.createElement("ul");
 
 const initAdminPage = () => {
   const courses = getFromStorage("courses");
   const bookings = getFromStorage("bookings");
-  const courseSection = document.querySelector("#admin-page-courses");
+  const courseSection = document.querySelector("#manage-courses");
   const courseHeading = document.createElement("h2");
 
   courseHeading.textContent = "Hantera befintliga kurser";
@@ -72,12 +62,25 @@ const deleteCourse = (course, courseItem) => {
 
 const createNewCourse = (newCourseSubmit) => {
   newCourseSubmit.preventDefault();
+
   const courses = getFromStorage("courses");
+
+  const courseTitleInput = document.querySelector("#course-title");
+  const courseCodeInput = document.querySelector("#course-code");
+  const courseDescriptionInput = document.querySelector("#course-description");
+  const courseStartDateInput = document.querySelector("#course-start-date");
+  const courseEndDateInput = document.querySelector("#course-end-date");
+  const courseFormatSelect = document.querySelector("#course-format");
+  const courseImageSelect = document.querySelector("#course-image");
+  const coursePriceInput = document.querySelector("#course-price");
+  const courseIsPopularCheckbox = document.querySelector("#course-is-popular");
+  const courseMessage = document.querySelector("#add-course-message");
 
   const courseStartDate = Date.parse(courseStartDateInput.value);
   const courseEndDate = Date.parse(courseEndDateInput.value);
+  const millisecondsPerDay = 1000 * 3600 * 24;
   const courseDateDifference = courseEndDate - courseStartDate;
-  const courseDurationDays = courseDateDifference / (1000 * 3600 * 24) + 1;
+  const courseDurationDays = courseDateDifference / millisecondsPerDay + 1;
   const newCourseId = courses.length === 0 ? 0 : courses.at(-1).courseId + 1;
 
   const newCourse = {
@@ -106,7 +109,7 @@ const createNewCourse = (newCourseSubmit) => {
 };
 
 const displayBookings = (bookings) => {
-  const bookingSection = document.querySelector("#admin-page-bookings");
+  const bookingSection = document.querySelector("#bookings");
   const bookingHeading = document.createElement("h2");
   const bookingList = document.createElement("ul");
 
