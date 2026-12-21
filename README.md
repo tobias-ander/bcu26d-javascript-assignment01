@@ -19,6 +19,7 @@ Konton att testa med nedan.
 | ----- | ----------------------------- | ---------- |
 | Kund  | `karl.johansson@mail.se`      | `apa123`   |
 | Admin | `admin@westcoasteducation.se` | `admin123` |
+| Kund  | `eva.svensson@mail.se`        | `katt123`  |
 
 ## Teknik
 
