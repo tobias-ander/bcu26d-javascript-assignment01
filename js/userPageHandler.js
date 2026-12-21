@@ -1,10 +1,8 @@
 const initUserPage = () => {
-  const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
-  const allCourses = getFromStorage("courses");
-  const allUsers = getFromStorage("users");
-  const userObject = allUsers.find(
-    (user) => user.userId === currentUser.userId,
-  );
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  const courses = getFromStorage("courses");
+  const users = getFromStorage("users");
+  const currentUser = users.find((user) => user.userId === loggedInUser.userId);
 
   const userInfoSection = document.querySelector("#user-page-info");
   const userCourseSection = document.querySelector("#user-page-courses");
@@ -12,12 +10,12 @@ const initUserPage = () => {
   const userInfoHeading = document.createElement("h2");
   const userInfoList = document.createElement("dl");
   const userInfoDetails = [
-    ["Namn", `${currentUser.userFirstName} ${currentUser.userLastName}`],
-    ["E-post", currentUser.userEmail],
-    ["Mobilnummer", currentUser.userPhoneNumber],
+    ["Namn", `${loggedInUser.userFirstName} ${loggedInUser.userLastName}`],
+    ["E-post", loggedInUser.userEmail],
+    ["Mobilnummer", loggedInUser.userPhoneNumber],
     [
       "Faktureringsadress",
-      `${currentUser.userAdressStreet}, ${currentUser.userAdressPostalCode} ${currentUser.userAdressCity}`,
+      `${loggedInUser.userAdressStreet}, ${loggedInUser.userAdressPostalCode} ${loggedInUser.userAdressCity}`,
     ],
   ];
 
@@ -39,7 +37,7 @@ const initUserPage = () => {
 
   userCourseHeading.textContent = "Mina bokade kurser";
 
-  if (userObject.userCourses.length === 0) {
+  if (currentUser.userCourses.length === 0) {
     const userCourseEmptyMessage = document.createElement("p");
     userCourseEmptyMessage.textContent = "Du har inga bokade kurser";
 
@@ -47,10 +45,8 @@ const initUserPage = () => {
     return;
   }
 
-  for (const courseId of userObject.userCourses) {
-    const bookedCourse = allCourses.find(
-      (course) => course.courseId === courseId,
-    );
+  for (const courseId of currentUser.userCourses) {
+    const bookedCourse = courses.find((course) => course.courseId === courseId);
 
     const userCourseItem = document.createElement("li");
 

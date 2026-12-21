@@ -18,7 +18,7 @@ const bookingCityInput = document.querySelector("#booking-user-city");
 const bookingEmailInput = document.querySelector("#booking-user-email");
 const bookingPhoneInput = document.querySelector("#booking-user-phone");
 
-let userSelectedCourse;
+let bookingSelectedCourse;
 
 const updateBookingFormat = (course) => {
   let courseFormatOptions = [course.courseFormat];
@@ -41,19 +41,19 @@ const updateBookingFormat = (course) => {
 };
 
 const handleBookingDialog = (course) => {
-  const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
-  userSelectedCourse = course;
-  bookingFirstNameInput.value = currentUser.userFirstName;
-  bookingLastNameInput.value = currentUser.userLastName;
-  bookingStreetInput.value = currentUser.userAdressStreet;
-  bookingPostalCodeInput.value = currentUser.userAdressPostalCode;
-  bookingCityInput.value = currentUser.userAdressCity;
-  bookingEmailInput.value = currentUser.userEmail;
-  bookingPhoneInput.value = currentUser.userPhoneNumber;
+  bookingSelectedCourse = course;
+  bookingFirstNameInput.value = loggedInUser.userFirstName;
+  bookingLastNameInput.value = loggedInUser.userLastName;
+  bookingStreetInput.value = loggedInUser.userAdressStreet;
+  bookingPostalCodeInput.value = loggedInUser.userAdressPostalCode;
+  bookingCityInput.value = loggedInUser.userAdressCity;
+  bookingEmailInput.value = loggedInUser.userEmail;
+  bookingPhoneInput.value = loggedInUser.userPhoneNumber;
   updateBookingFormat(course);
 
-  bookingForm.style.display = "block";
+  bookingForm.style.display = "flex";
   bookingDialogHeading.textContent = "Boka kurs";
   bookingDialogText.textContent =
     "Stämmer dina uppgifter? Fyll annars i dina rätta uppgifter.";
@@ -61,32 +61,30 @@ const handleBookingDialog = (course) => {
   bookingDialog.showModal();
 };
 
-const handleBookingSubmit = (booking) => {
-  booking.preventDefault();
+const handleBookingSubmit = (bookingSubmit) => {
+  bookingSubmit.preventDefault();
 
-  const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
-  const allUsers = getFromStorage("users");
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  const users = getFromStorage("users");
 
-  const userObject = allUsers.find(
-    (user) => user.userId === currentUser.userId,
-  );
+  const currentUser = users.find((user) => user.userId === loggedInUser.userId);
 
-  const userAlreadyBooked = userObject.userCourses.filter(
-    (courseId) => courseId === userSelectedCourse.courseId,
+  const userAlreadyBooked = currentUser.userCourses.filter(
+    (courseId) => courseId === bookingSelectedCourse.courseId,
   );
 
   if (userAlreadyBooked.length > 0) {
     bookingForm.style.display = "none";
-    bookingDialogHeading.textContent = `Du är redan bokad för kursen ${userSelectedCourse.courseTitle} (${userSelectedCourse.courseCode})`;
+    bookingDialogHeading.textContent = `Du är redan bokad för kursen ${bookingSelectedCourse.courseTitle} (${bookingSelectedCourse.courseCode})`;
     bookingDialogText.textContent = `Se "Mina sidor" för mer information.`;
     return;
   }
 
-  const newUserBooking = {
-    userId: currentUser.userId,
-    courseId: userSelectedCourse.courseId,
-    courseCode: userSelectedCourse.courseCode,
-    courseTitle: userSelectedCourse.courseTitle,
+  const newBooking = {
+    userId: loggedInUser.userId,
+    courseId: bookingSelectedCourse.courseId,
+    courseCode: bookingSelectedCourse.courseCode,
+    courseTitle: bookingSelectedCourse.courseTitle,
     bookingFormat: parseInt(bookingFormatSelect.value),
     bookingUserFirstName: bookingFirstNameInput.value,
     bookingUserLastName: bookingLastNameInput.value,
@@ -97,12 +95,12 @@ const handleBookingSubmit = (booking) => {
     bookingUserPhone: bookingPhoneInput.value,
   };
 
-  userObject.userCourses.push(userSelectedCourse.courseId);
-  localStorage.setItem("users", JSON.stringify(allUsers));
-  writeToStorage(newUserBooking, "bookings");
+  currentUser.userCourses.push(bookingSelectedCourse.courseId);
+  localStorage.setItem("users", JSON.stringify(users));
+  writeToStorage(newBooking, "bookings");
 
   bookingForm.style.display = "none";
-  bookingDialogHeading.textContent = `Tack ${currentUser.userFirstName} för din bokning av kursen ${userSelectedCourse.courseTitle} (${userSelectedCourse.courseCode}).`;
+  bookingDialogHeading.textContent = `Tack ${loggedInUser.userFirstName} för din bokning av kursen ${bookingSelectedCourse.courseTitle} (${bookingSelectedCourse.courseCode}).`;
   bookingDialogText.textContent = `Snart kommer du att få mer information via din e-post (${bookingEmailInput.value}).`;
 };
 

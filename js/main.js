@@ -7,9 +7,9 @@ const initApp = () => {
     localStorage.setItem("users", JSON.stringify(users));
   }
 
-  const coursesAvailable = getFromStorage("courses");
+  const coursesFromStorage = getFromStorage("courses");
 
-  displayCourses(coursesAvailable);
+  displayCourses(coursesFromStorage);
 };
 
 document.addEventListener("DOMContentLoaded", initApp);

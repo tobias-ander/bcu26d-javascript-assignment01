@@ -60,7 +60,7 @@ const deleteCourse = (course, courseItem) => {
   courseItem.remove();
 };
 
-const createNewCourse = (newCourseSubmit) => {
+const handleCourseFormSubmit = (newCourseSubmit) => {
   newCourseSubmit.preventDefault();
 
   const courses = getFromStorage("courses");
@@ -129,5 +129,5 @@ const displayBookings = (bookings) => {
   bookingSection.append(bookingHeading, bookingList);
 };
 
-courseForm.addEventListener("submit", createNewCourse);
+courseForm.addEventListener("submit", handleCourseFormSubmit);
 document.addEventListener("DOMContentLoaded", initAdminPage);
